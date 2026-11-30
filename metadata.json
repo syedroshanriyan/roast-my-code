@@ -1,0 +1,6 @@
+{
+  "name": "Roast My Code",
+  "description": "AI-powered code-review application that analyses source code, generates contextual roasts, identifies real technical findings with line numbers, and provides actionable refactorings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

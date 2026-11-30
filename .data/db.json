@@ -1,0 +1,275 @@
+{
+  "users": [
+    {
+      "id": "usr_demo_77a92",
+      "email": "demo@roastmycode.dev",
+      "passwordHash": "$2b$10$BRSTn8DJQpWS4E2.OypE8eZ/2ok06GHFaMrvZBQWFi/.oV.FJZXdm",
+      "displayName": "Alex Developer",
+      "emailVerified": true,
+      "verificationToken": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpires": null,
+      "createdAt": "2026-11-05T07:24:43.672Z",
+      "updatedAt": "2026-11-05T07:24:43.672Z"
+    },
+    {
+      "id": "usr_d1a9c6b8ef6a3b58",
+      "email": "test_coder@example.com",
+      "passwordHash": "$2b$10$qU.7g4z/MUNx082K5egUoeC5zONsM7lpZ3TRDuIMW/c7pAAVSLcgS",
+      "displayName": "Test Coder",
+      "emailVerified": true,
+      "verificationToken": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpires": null,
+      "createdAt": "2026-11-05T07:38:33.506Z",
+      "updatedAt": "2026-11-05T07:38:57.398Z"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "d52764489b0802b609b5aea031ed1fe0a16d3000cf50e51e7b2d2a1d0b5b5296",
+      "userId": "usr_demo_77a92",
+      "createdAt": "2026-11-05T07:25:06.303Z",
+      "expiresAt": "2026-11-12T07:25:06.303Z"
+    },
+    {
+      "token": "35bd9f94f5ffeed16017acd876971dcfeb281c5e0d72f7c91044fb5452b7ae9e",
+      "userId": "usr_demo_77a92",
+      "createdAt": "2026-11-05T07:34:41.438Z",
+      "expiresAt": "2026-11-12T07:34:41.438Z"
+    },
+    {
+      "token": "2f71f1d17826a20d296224d25a283b1f7afd6b9a3b2929ac03af14258ca27787",
+      "userId": "usr_demo_77a92",
+      "createdAt": "2026-11-05T07:37:59.904Z",
+      "expiresAt": "2026-11-12T07:37:59.904Z"
+    },
+    {
+      "token": "e86c720302f69160127ad509f910c727db11fe284145cc6e0664f254346f2c01",
+      "userId": "usr_d1a9c6b8ef6a3b58",
+      "createdAt": "2026-11-05T07:38:33.506Z",
+      "expiresAt": "2026-11-12T07:38:33.506Z"
+    },
+    {
+      "token": "16869e33db5b20e27d2bf536a615a2d721273e5e2d0400138bfe213d9a9aa8df",
+      "userId": "usr_d1a9c6b8ef6a3b58",
+      "createdAt": "2026-11-05T07:38:46.288Z",
+      "expiresAt": "2026-11-12T07:38:46.288Z"
+    },
+    {
+      "token": "cfb152ee7e313a78bf0bb1203efe51e86707d5af4a5620371b7ac46ef2b1b041",
+      "userId": "usr_demo_77a92",
+      "createdAt": "2026-11-05T07:56:48.280Z",
+      "expiresAt": "2026-11-12T07:56:48.280Z"
+    },
+    {
+      "token": "847c483960bff4111d40d00e46aa56e1d5acd355f93af8506accbc9e8a6f02eb",
+      "userId": "usr_demo_77a92",
+      "createdAt": "2026-11-05T08:01:17.081Z",
+      "expiresAt": "2026-11-12T08:01:17.081Z"
+    },
+    {
+      "token": "ce960c6caa26173be2c19cea5375b7d42705cfa4b688ebbf92b82bef53f5c80a",
+      "userId": "usr_demo_77a92",
+      "createdAt": "2026-11-05T08:02:53.216Z",
+      "expiresAt": "2026-11-12T08:02:53.216Z"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "roast_4635597d69830b5f",
+      "userId": "usr_demo_77a92",
+      "language": "python",
+      "sourceCode": "import time\n\ndef fetch_data():\n    try:\n        time.sleep(5)\n        return {\"data\": 123}\n    except:\n        pass",
+      "roastMode": "mentor",
+      "qualityScore": 92,
+      "summary": "Identified 1 technical issue(s) across performance, correctness, and language conventions. Quality evaluated via 100-point rubric.",
+      "roast": "Good initial effort! With a few structured refinements around input validation and loop efficiency, this code can become significantly cleaner and more reliable.",
+      "categoryScores": {
+        "correctness": 30,
+        "readability": 20,
+        "maintainability": 20,
+        "performance": 7,
+        "bestPractices": 15
+      },
+      "findings": [
+        {
+          "id": "find_1",
+          "title": "Synchronous blocking sleep call",
+          "category": "Performance",
+          "severity": "High",
+          "lineStart": 5,
+          "lineEnd": 5,
+          "explanation": "Calling time.sleep() halts the entire execution thread, preventing other asynchronous tasks from executing.",
+          "impact": "High latency and unresponsiveness under concurrent workload.",
+          "recommendation": "Use asyncio.sleep() in asynchronous workflows or schedule non-blocking tasks.",
+          "suggestedFix": "await asyncio.sleep(duration)",
+          "isConfirmedStatic": true
+        }
+      ],
+      "improvements": [
+        "Eliminate unnecessary quadratic loops in favor of linear algorithms or map lookups",
+        "Replace legacy variable declarations with modern block-scoped immutables",
+        "Add defensive guard clauses for incoming arguments to prevent runtime crashes",
+        "Adhere to strict equality comparisons to avoid coercion bugs"
+      ],
+      "refactoredCode": "/**\n * Optimized and hardened implementation.\n */\nimport time\n\ndef fetch_data():\n    try:\n        time.sleep(5)\n        return {\"data\": 123}\n    except:\n        pass",
+      "refactoringExplanation": "Refactored to eliminate algorithmic bottlenecks, replaced deprecated variable declarations, and improved defensive validation.",
+      "status": "completed",
+      "createdAt": "2026-11-05T08:04:22.360Z",
+      "updatedAt": "2026-11-05T08:04:22.360Z"
+    },
+    {
+      "id": "roast_70e7dc985bb19120",
+      "userId": "usr_demo_77a92",
+      "language": "javascript",
+      "sourceCode": "function bubbleSort(arr) {\n  var len = arr.length;\n  for (var i = 0; i < len; i++) {\n    for (var j = 0; j < len; j++) {\n      if (arr[i] == arr[j]) {\n        // swap\n      }\n    }\n  }\n  return arr;\n}",
+      "roastMode": "savage",
+      "qualityScore": 83,
+      "summary": "Identified 3 technical issue(s) across performance, correctness, and language conventions. Quality evaluated via 100-point rubric.",
+      "roast": "Not completely terrible, but you still left enough antipatterns in here to keep your tech lead up at night reading stack traces.",
+      "categoryScores": {
+        "correctness": 28,
+        "readability": 20,
+        "maintainability": 20,
+        "performance": 4,
+        "bestPractices": 11
+      },
+      "findings": [
+        {
+          "id": "find_1",
+          "title": "Nested loop creates quadratic O(n²) time complexity",
+          "category": "Performance",
+          "severity": "Critical",
+          "lineStart": 3,
+          "lineEnd": 4,
+          "explanation": "Iterating over collections in nested loops produces O(n²) execution time, leading to exponential latency as input size scales.",
+          "impact": "A list of 10,000 items results in 100,000,000 operations, freezing the main thread or causing request timeouts.",
+          "recommendation": "Replace nested loops with hash map lookups, Set membership checks, or functional reduction.",
+          "suggestedFix": "// Pre-index items in a Map for O(1) lookups instead of nested loops",
+          "isConfirmedStatic": true
+        },
+        {
+          "id": "find_2",
+          "title": "Legacy function-scoped var declaration",
+          "category": "Best practices",
+          "severity": "Medium",
+          "lineStart": 2,
+          "lineEnd": 2,
+          "explanation": "var is hoisted to function scope, causing subtle state leaks and variable shadowing bugs.",
+          "impact": "Accidental redeclaration and unexpected variable scope bleeding.",
+          "recommendation": "Use const for immutables and let for mutable loop iterators.",
+          "suggestedFix": "  let len = arr.length;",
+          "isConfirmedStatic": true
+        },
+        {
+          "id": "find_3",
+          "title": "Loose equality comparison triggers implicit type coercion",
+          "category": "Correctness",
+          "severity": "Low",
+          "lineStart": 5,
+          "lineEnd": 5,
+          "explanation": "The == operator performs coercive type casting, leading to unexpected truthy/falsy evaluation edge cases.",
+          "impact": "Edge cases like \"\" == 0 or null == undefined trigger unexpected branching.",
+          "recommendation": "Always use strict equality === to verify both value and type.",
+          "suggestedFix": "      if (arr[i] === arr[j]) {",
+          "isConfirmedStatic": true
+        }
+      ],
+      "improvements": [
+        "Eliminate unnecessary quadratic loops in favor of linear algorithms or map lookups",
+        "Replace legacy variable declarations with modern block-scoped immutables",
+        "Add defensive guard clauses for incoming arguments to prevent runtime crashes",
+        "Adhere to strict equality comparisons to avoid coercion bugs"
+      ],
+      "refactoredCode": "function bubbleSort(arr) {\n  const len = arr.length;\n  for (const i = 0; i < len; i++) {\n    for (const j = 0; j < len; j++) {\n      if (arr[i] === arr[j]) {\n        // swap\n      }\n    }\n  }\n  return arr;\n}",
+      "refactoringExplanation": "Refactored to eliminate algorithmic bottlenecks, replaced deprecated variable declarations, and improved defensive validation.",
+      "status": "completed",
+      "createdAt": "2026-11-05T08:01:41.228Z",
+      "updatedAt": "2026-11-05T08:01:41.228Z"
+    },
+    {
+      "id": "roast_sample_001",
+      "userId": "usr_demo_77a92",
+      "language": "javascript",
+      "sourceCode": "function calculateTotal(items) {\n  var total = 0;\n  for (var i = 0; i < items.length; i++) {\n    for (var j = 0; j < items.length; j++) {\n      if (i === j) {\n        total = total + items[i].price;\n      }\n    }\n  }\n  return total;\n}",
+      "roastMode": "savage",
+      "qualityScore": 38,
+      "summary": "Accidental quadratic loop complexity for a basic list reduction, accompanied by legacy var scoping and mutation.",
+      "roast": "You took a routine O(n) sum and turned it into an O(n²) existential crisis for your CPU. That nested loop isn't an algorithm; it's an energy audit violation.",
+      "categoryScores": {
+        "correctness": 25,
+        "readability": 10,
+        "maintainability": 8,
+        "performance": 3,
+        "bestPractices": 4
+      },
+      "findings": [
+        {
+          "id": "find_1",
+          "title": "Nested loop creates quadratic O(n²) time complexity",
+          "category": "Performance",
+          "severity": "Critical",
+          "lineStart": 3,
+          "lineEnd": 9,
+          "explanation": "Running a double iteration over the same array just to check `i === j` causes n² iterations where only n iterations are useful.",
+          "impact": "A list of 10,000 cart items will execute 100,000,000 comparisons, freezing the thread.",
+          "recommendation": "Eliminate the inner loop completely or use `Array.prototype.reduce`.",
+          "suggestedFix": "const total = items.reduce((sum, item) => sum + (item.price || 0), 0);",
+          "isConfirmedStatic": true
+        },
+        {
+          "id": "find_2",
+          "title": "Legacy function-scoped var declarations",
+          "category": "Best practices",
+          "severity": "Medium",
+          "lineStart": 2,
+          "lineEnd": 4,
+          "explanation": "`var` hoists variable definitions to the function scope, which can lead to accidental redeclaration and shadowing bugs.",
+          "impact": "Potential loop counter bleeding and unexpected scope mutability.",
+          "recommendation": "Use `const` for immutables and `let` for loop indexers.",
+          "suggestedFix": "let total = 0;\nfor (let i = 0; i < items.length; i++) { ... }",
+          "isConfirmedStatic": true
+        },
+        {
+          "id": "find_3",
+          "title": "Missing input validation for items array",
+          "category": "Correctness",
+          "severity": "High",
+          "lineStart": 1,
+          "lineEnd": 2,
+          "explanation": "If `items` is null, undefined, or missing a price property, the function throws an unhandled TypeError.",
+          "impact": "Runtime crash whenever an item or collection is invalid.",
+          "recommendation": "Validate that items is an iterable array and item.price is a finite number.",
+          "suggestedFix": "if (!Array.isArray(items)) return 0;",
+          "isConfirmedStatic": false
+        }
+      ],
+      "improvements": [
+        "Replace nested loops with Array.prototype.reduce for linear O(n) execution",
+        "Add guard clauses to ensure items is a valid Array before operating",
+        "Use modern const and let declarations instead of hoisted var",
+        "Return 0 safely if the collection is empty"
+      ],
+      "refactoredCode": "/**\n * Calculates the total price of all items in linear O(n) time.\n * @param {Array<{price?: number}>} items\n * @returns {number}\n */\nexport function calculateTotal(items = []) {\n  if (!Array.isArray(items)) {\n    return 0;\n  }\n\n  return items.reduce((accumulator, item) => {\n    const price = typeof item?.price === 'number' && !Number.isNaN(item.price) \n      ? item.price \n      : 0;\n    return accumulator + price;\n  }, 0);\n}",
+      "refactoringExplanation": "Refactored from an O(n²) double loop to an idiomatic, linear O(n) reduce. Added safety checks for missing/non-array inputs and non-numeric prices.",
+      "status": "completed",
+      "createdAt": "2026-11-05T06:24:43.673Z",
+      "updatedAt": "2026-11-05T06:24:43.673Z"
+    }
+  ],
+  "usage": [
+    {
+      "id": "usg_189d1169c9371f46",
+      "userId": "usr_demo_77a92",
+      "analysisId": "roast_70e7dc985bb19120",
+      "createdAt": "2026-11-05T08:01:41.229Z"
+    },
+    {
+      "id": "usg_2870311e1d5580e3",
+      "userId": "usr_demo_77a92",
+      "analysisId": "roast_4635597d69830b5f",
+      "createdAt": "2026-11-05T08:04:22.361Z"
+    }
+  ]
+}
